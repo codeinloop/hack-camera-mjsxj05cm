@@ -1,0 +1,20 @@
+# Trecho pro go2rtc.yaml — câmera de-cloud (RTSP puro, SEM token de nuvem).
+# Usa um ffmpeg externo (exec:) que puxa, queima a logo e devolve pro go2rtc.
+# {output} é substituído pelo endpoint RTSP interno do go2rtc.
+#
+# REGRA: só o stream `camxiaomi` conecta na câmera (ela aguenta bem UMA conexão).
+# O ffmpeg do logo lê do `camxiaomi` pelo RTSP LOCAL do go2rtc (porta 8554 padrão;
+# ajuste se o seu `rtsp: listen:` for outro), nunca direto da câmera.
+
+streams:
+  # ÚNICA conexão com a câmera
+  camxiaomi: rtsp://<CAMERA_IP>:8554/mainstream
+
+  # com a logo CodeInLoop queimada — use ESTE no app
+  camxiaomi_logo: >
+    exec:ffmpeg -nostdin -flags -output_corrupt -rtsp_transport tcp
+    -i rtsp://127.0.0.1:8554/camxiaomi
+    -i /opt/camxiaomi/codeinloop_overlay.png
+    -filter_complex "[0:v][1:v]overlay=W-w-24:24"
+    -c:v libx264 -preset veryfast -tune zerolatency -b:v 3M -g 30
+    -an -rtsp_transport tcp -f rtsp {output}

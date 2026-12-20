@@ -1,0 +1,36 @@
+# Trecho do mediamtx.yml do homelab (LXC/CT, <HOMELAB_IP>, /opt/mediamtx/mediamtx.yml).
+# APLICADO em 2026-12-08 (md5 do arquivo completo c1ee0e3e…; backup do anterior em
+# /opt/mediamtx/mediamtx.yml.bak-20261208-logo). O MediaMTX recarrega sozinho ao salvar.
+# Acesso: ssh <homelab>  ->  pct exec <CTID> -- ...
+#
+# O app deve consumir o path `camxiaomi_logo` (com a logo), NÃO o `camxiaomi` cru.
+# WebRTC:  http://<HOMELAB_IP>:8889/camxiaomi_logo/
+# RTSP:    rtsp://<HOMELAB_IP>:8554/camxiaomi_logo
+#
+# Logo em /opt/camxiaomi/codeinloop_overlay.png (copiada de overlay/codeinloop_overlay.png).
+#
+# REGRAS:
+# - Só o path `camxiaomi` conecta na câmera. Ela aguenta bem UMA conexão (Wi-Fi fraco,
+#   ~3 Mbps de subida); o ffmpeg do logo lê do `camxiaomi` LOCAL.
+# - runOnDemand: o ffmpeg (1080p x264, ~30% do CT) só roda com alguém assistindo; a
+#   câmera continua sendo puxada só sob demanda, como antes.
+# - `-rtsp_transport tcp` na SAÍDA: sem isso o ffmpeg publica via UDP e o MediaMTX
+#   perde 100–165 pacotes RTP/s (imagem picotada, ~14 fps).
+# - `-flags -output_corrupt` na ENTRADA: descarta os quadros cinzas que o decoder HEVC
+#   gera ao entrar no meio de um GOP; o primeiro quadro já sai no I-frame.
+
+paths:
+  camxiaomi:
+    source: rtsp://<CAMERA_IP>:8554/mainstream
+    rtspTransport: tcp
+    sourceOnDemand: yes
+  camxiaomi_logo:
+    runOnDemand: >
+      ffmpeg -nostdin -loglevel warning -flags -output_corrupt -rtsp_transport tcp
+      -i rtsp://localhost:$RTSP_PORT/camxiaomi
+      -i /opt/camxiaomi/codeinloop_overlay.png
+      -filter_complex "[0:v][1:v]overlay=W-w-24:24"
+      -c:v libx264 -preset veryfast -tune zerolatency -b:v 3M -g 30
+      -an -rtsp_transport tcp -f rtsp rtsp://localhost:$RTSP_PORT/camxiaomi_logo
+    runOnDemandRestart: yes
+    runOnDemandStartTimeout: 20s

@@ -1,0 +1,17 @@
+[Unit]
+Description=camcam CodeInLoop overlay (Xiaomi cam -> MediaMTX)
+After=network-online.target mediamtx.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+# lê o path cru do MediaMTX local (o único que conecta na câmera), nunca a câmera direto
+Environment=SRC_RTSP=rtsp://localhost:8554/camxiaomi
+Environment=LOGO=/opt/camxiaomi/codeinloop_overlay.png
+Environment=OUT_RTSP=rtsp://localhost:8554/camxiaomi_logo
+ExecStart=/opt/camxiaomi/overlay-service.sh
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
