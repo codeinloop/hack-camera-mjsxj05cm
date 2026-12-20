@@ -1,1 +1,21 @@
-cGFyYW0oW3N0cmluZ10kUG9ydD0nQ09NNycsW2ludF0kQmF1ZD0xMTUyMDAsW2RvdWJsZV0kU2Vjb25kcz0xMjApCiMgUHVyZSBsaXN0ZW4tb25seSBzZXJpYWwgY2FwdHVyZSAoc2VuZHMgTk9USElORywgc28gVS1Cb290IGlzIG5vdCBpbnRlcnJ1cHRlZCBhbmQgYm9vdHMgbm9ybWFsbHkpLgojIFVzZWQgdG8gd2F0Y2ggdGhlIGNhbWVyYSBib290IHRoZSBwYXRjaGVkIHJvb3RmcyBhbmQgY29uZmlybSB0ZWxuZXRkICsgY2FwdHVyZSB0aGUgd2xhbjAgSVAuCiRsb2cgPSAiJVJFUE8lXGxvZ3NcYm9vdC13YXRjaC0kKEdldC1EYXRlIC1Gb3JtYXQgeXl5eU1NZGQtSEhtbXNzKS5sb2ciCiRmcyA9IFtTeXN0ZW0uSU8uRmlsZV06Ok9wZW4oJGxvZywnQ3JlYXRlJywnV3JpdGUnLCdSZWFkJykKJGJ1ZiA9IE5ldy1PYmplY3QgYnl0ZVtdIDgxOTIKJHAgPSBOZXctT2JqZWN0IFN5c3RlbS5JTy5Qb3J0cy5TZXJpYWxQb3J0ICRQb3J0LCRCYXVkLCdOb25lJyw4LCdPbmUnCiRwLlJlYWRUaW1lb3V0ID0gNTAKJGVuZCA9IChHZXQtRGF0ZSkuQWRkU2Vjb25kcygkU2Vjb25kcyk7ICR0b3RhbCA9IDAKdHJ5IHsKICB3aGlsZSAoKEdldC1EYXRlKSAtbHQgJGVuZCkgewogICAgaWYgKCRQb3J0IC1ub3RpbiBbU3lzdGVtLklPLlBvcnRzLlNlcmlhbFBvcnRdOjpHZXRQb3J0TmFtZXMoKSkgeyBTdGFydC1TbGVlcCAtTWlsbGlzZWNvbmRzIDIwMDsgY29udGludWUgfQogICAgdHJ5IHsKICAgICAgaWYgKC1ub3QgJHAuSXNPcGVuKSB7ICRwLk9wZW4oKSB9CiAgICAgIHdoaWxlICgoR2V0LURhdGUpIC1sdCAkZW5kKSB7CiAgICAgICAgdHJ5IHsgJG4gPSAkcC5SZWFkKCRidWYsMCw4MTkyKTsgaWYgKCRuIC1ndCAwKSB7ICRmcy5Xcml0ZSgkYnVmLDAsJG4pOyAkZnMuRmx1c2goKTsgJHRvdGFsICs9ICRuIH0gfQogICAgICAgIGNhdGNoIFtUaW1lb3V0RXhjZXB0aW9uXSB7fQogICAgICB9CiAgICB9IGNhdGNoIHsgU3RhcnQtU2xlZXAgLU1pbGxpc2Vjb25kcyAyMDA7IHRyeSB7ICRwLkNsb3NlKCkgfSBjYXRjaCB7fSB9CiAgfQp9IGZpbmFsbHkgeyB0cnkgeyAkcC5DbG9zZSgpIH0gY2F0Y2gge307ICRmcy5DbG9zZSgpOyAiYnl0ZXM9JHRvdGFsIGxvZz0kbG9nIiB9Cg==
+param([string]$Port='COM7',[int]$Baud=115200,[double]$Seconds=120)
+# Pure listen-only serial capture (sends NOTHING, so U-Boot is not interrupted and boots normally).
+# Used to watch the camera boot the patched rootfs and confirm telnetd + capture the wlan0 IP.
+$log = "%REPO%\logs\boot-watch-$(Get-Date -Format yyyyMMdd-HHmmss).log"
+$fs = [System.IO.File]::Open($log,'Create','Write','Read')
+$buf = New-Object byte[] 8192
+$p = New-Object System.IO.Ports.SerialPort $Port,$Baud,'None',8,'One'
+$p.ReadTimeout = 50
+$end = (Get-Date).AddSeconds($Seconds); $total = 0
+try {
+  while ((Get-Date) -lt $end) {
+    if ($Port -notin [System.IO.Ports.SerialPort]::GetPortNames()) { Start-Sleep -Milliseconds 200; continue }
+    try {
+      if (-not $p.IsOpen) { $p.Open() }
+      while ((Get-Date) -lt $end) {
+        try { $n = $p.Read($buf,0,8192); if ($n -gt 0) { $fs.Write($buf,0,$n); $fs.Flush(); $total += $n } }
+        catch [TimeoutException] {}
+      }
+    } catch { Start-Sleep -Milliseconds 200; try { $p.Close() } catch {} }
+  }
+} finally { try { $p.Close() } catch {}; $fs.Close(); "bytes=$total log=$log" }

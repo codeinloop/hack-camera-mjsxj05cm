@@ -1,1 +1,45 @@
-IyEvYmluL2Jhc2gKIyBSdW4gYXMgcm9vdCBpbiBXU0wuIEJ1aWxkcyB0aGUgdXNlcidzIG93biA0LjMuOV8wNDQ1IHJvb3RmcyArIHRlbG5ldGQgKyBwb3N0X2luaXQgaG9va3MuCiMgQ2hhbmdlcyB2cyBzdG9jazogL3Vzci9iaW4vYmJ4IChzdGF0aWMgYnVzeWJveCksIC9iaW4vdGVsbmV0ZCAtPiAuLi91c3IvYmluL2JieCwgUzYwc2VydmljZSBob29rcy4gTm90aGluZyBlbHNlLgpzZXQgLWV1ClU9JEhPTUUKU1JDPSRSRVBPL2JhY2t1cC9wYXJ0cy9yb290ZnMuYmluCk9VVFc9JFJFUE8vYnVpbGQKUEFSVF9TSVpFPSQoKDB4NzYwMDAwKSkKVz0vcm9vdC9yb290ZnMtd29yazsgcm0gLXJmICRXOyBta2RpciAtcCAkVzsgY2QgJFcKY29tbWFuZCAtdiBxZW11LWFybSA+L2Rldi9udWxsIHx8IERFQklBTl9GUk9OVEVORD1ub25pbnRlcmFjdGl2ZSBhcHQtZ2V0IGluc3RhbGwgLXkgLXFxIHFlbXUtdXNlciA+L2Rldi9udWxsIDI+JjEKZWNobyAiPT0gcWVtdSB0ZXN0IG9mIG91ciBidXN5Ym94IgpxZW11LWFybSAkVS9jYW1jYW0tb3V0L2J1c3lib3gtYXJtdjctc3RhdGljIC0tbGlzdCB8IGdyZXAgLXhFICd0ZWxuZXRkfGxvZ2lufHdnZXR8bmN8dmknIHwgdHIgJ1xuJyAnICc7IGVjaG8KdW5zcXVhc2hmcyAtcSAtbiAtZCBvcmlnICRTUkMgPi9kZXYvbnVsbCAyPiYxIHx8IHRydWUKdW5zcXVhc2hmcyAtcSAtbiAtZCBuZXcgICRTUkMgPi9kZXYvbnVsbCAyPiYxIHx8IHRydWUKbHMgLWwgb3JpZy9kZXYvY29uc29sZSB8IGF3ayAne3ByaW50ICJkZXYvY29uc29sZToiLCAkMSwgJDUsICQ2fScKZWNobyAiPT0gZGV2cHRzIC8gUEFUSCBpbiBpbml0IjsgZ3JlcCAtcm4gJ2RldnB0cycgbmV3L2V0Yy9mc3RhYiBuZXcvZXRjL2luaXQuZC9TMDBpbml0IG5ldy9ldGMvaW5pdHRhYiAyPi9kZXYvbnVsbCB8IGhlYWQgLTM7IGdyZXAgLW4gJ1BBVEgnIG5ldy9ldGMvaW5pdC5kL3JjUyBuZXcvZXRjL3Byb2ZpbGUgMj4vZGV2L251bGwgfCBoZWFkIC0zCmluc3RhbGwgLW0gMDc1NSAtbyAwIC1nIDAgJFUvY2FtY2FtLW91dC9idXN5Ym94LWFybXY3LXN0YXRpYyBuZXcvdXNyL2Jpbi9iYngKbG4gLXMgLi4vdXNyL2Jpbi9iYnggbmV3L2Jpbi90ZWxuZXRkCnB5dGhvbjMgLSBuZXcvZXRjL2luaXQuZC9TNjBzZXJ2aWNlIDw8J1BZJwppbXBvcnQgc3lzCnAgPSBzeXMuYXJndlsxXTsgcyA9IG9wZW4ocCkucmVhZCgpCmFuY2hvciA9ICJcdHJ1bmxldmVsIC1zICRybFxuIgphc3NlcnQgcy5jb3VudChhbmNob3IpID09IDEsICJhbmNob3Igbm90IGZvdW5kIgpob29rID0gYW5jaG9yICsgKAoiXHQjIGNhbWNhbTogTEFOIHRlbG5ldCArIGxvY2FsIHBvc3QtaW5pdCBob29rcyAoYWRkZWQgdG8gc3RvY2sgNC4zLjlfMDQ0NSlcbiIKIlx0L2Jpbi90ZWxuZXRkXG4iCiJcdGZvciBDVVNUT01fUE9TVF9JTklUIGluIC9tbnQvZGF0YS9zY3JpcHRzL3Bvc3RfaW5pdC5zaCAvbW50L3NkY2FyZC9zY3JpcHRzL3Bvc3RfaW5pdC5zaDsgZG9cbiIKIlx0XHRbIC14IFwiJENVU1RPTV9QT1NUX0lOSVRcIiBdICYmIFwiJENVU1RPTV9QT1NUX0lOSVRcIiAmXG4iCiJcdGRvbmVcbiIpCm9wZW4ocCwgInciKS53cml0ZShzLnJlcGxhY2UoYW5jaG9yLCBob29rKSkKUFkKZWNobyAiPT0gZGlmZiBvcmlnIC0+IG5ldyI7IGRpZmYgLXJxIC0tbm8tZGVyZWZlcmVuY2Ugb3JpZyBuZXcgfHwgdHJ1ZTsgZGlmZiAtdSBvcmlnL2V0Yy9pbml0LmQvUzYwc2VydmljZSBuZXcvZXRjL2luaXQuZC9TNjBzZXJ2aWNlIHx8IHRydWUKbWtkaXIgLXAgJE9VVFcKSU1HPSRPVVRXL3Jvb3Rmcy0wNDQ1LXRlbG5ldC5iaW4Kcm0gLWYgJElNRwpta3NxdWFzaGZzIG5ldyAkSU1HIC1jb21wIHh6IC1iIDEzMTA3MiAtbm9hcHBlbmQgLXF1aWV0ID4vZGV2L251bGwKU1o9JChzdGF0IC1jICVzICRJTUcpOyBwcmludGYgJ2ltYWdlICVkIGJ5dGVzICgweCV4KSwgcGFydGl0aW9uIDB4JXgsIGZyZWUgJWRcbicgJFNaICRTWiAkUEFSVF9TSVpFICQoKFBBUlRfU0laRS1TWikpClsgJFNaIC1sZSAkUEFSVF9TSVpFIF0gfHwgeyBlY2hvICJUT08gQklHIjsgZXhpdCAxOyB9CmVjaG8gIj09IHZlcmlmeTogcmUtZXh0cmFjdCBhbmQgZGlmZiBhZ2FpbnN0IG5ldyI7IHJtIC1yZiBjaGs7IHVuc3F1YXNoZnMgLXEgLW4gLWQgY2hrICRJTUcgPi9kZXYvbnVsbCAyPiYxIHx8IHRydWU7IGRpZmYgLXJxIC0tbm8tZGVyZWZlcmVuY2UgbmV3IGNoayAmJiBlY2hvICJyb3VuZHRyaXAgaWRlbnRpY2FsIgplY2hvICI9PSBzdG9jayBwYXJ0aXRpb24gdGFpbCBhZnRlciBzcXVhc2hmcyBpcyAweEZGPyI7IHB5dGhvbjMgLSAkU1JDIDw8J1BZJwppbXBvcnQgc3lzOyBkPW9wZW4oc3lzLmFyZ3ZbMV0sJ3JiJykucmVhZCgpOyB1c2VkPTU3NTE4NjI7IHBhZD0odXNlZCs0MDk1KS8vNDA5Nio0MDk2CnByaW50KCJieXRlcyBhZnRlciA0Sy1yb3VuZGVkIGltYWdlIGFsbCAweEZGOiIsIHNldChkW3BhZDpdKT09ezB4ZmZ9LCAifCBmaXJzdCBub24tRkYgZnJvbSBlbmQgb2YgZGF0YToiLCBwYWQpClBZCnNoYTI1NnN1bSAkSU1HIHwgc2VkICJzIyRPVVRXLyMjIiB8IHRlZSAkSU1HLnNoYTI1NgpweXRob24zIC1jICJpbXBvcnQgemxpYixzeXM7ZD1vcGVuKCckSU1HJywncmInKS5yZWFkKCk7cHJpbnQoJ2NyYzMyIChVLUJvb3QpOicsIGZvcm1hdCh6bGliLmNyYzMyKGQpJjB4ZmZmZmZmZmYsJzA4eCcpLCAnc2l6ZSBoZXg6JywgaGV4KGxlbihkKSkpIgo=
+#!/bin/bash
+# Run as root in WSL. Builds the user's own 4.3.9_0445 rootfs + telnetd + post_init hooks.
+# Changes vs stock: /usr/bin/bbx (static busybox), /bin/telnetd -> ../usr/bin/bbx, S60service hooks. Nothing else.
+set -eu
+U=$HOME
+SRC=$REPO/backup/parts/rootfs.bin
+OUTW=$REPO/build
+PART_SIZE=$((0x760000))
+W=/root/rootfs-work; rm -rf $W; mkdir -p $W; cd $W
+command -v qemu-arm >/dev/null || DEBIAN_FRONTEND=noninteractive apt-get install -y -qq qemu-user >/dev/null 2>&1
+echo "== qemu test of our busybox"
+qemu-arm $U/camcam-out/busybox-armv7-static --list | grep -xE 'telnetd|login|wget|nc|vi' | tr '\n' ' '; echo
+unsquashfs -q -n -d orig $SRC >/dev/null 2>&1 || true
+unsquashfs -q -n -d new  $SRC >/dev/null 2>&1 || true
+ls -l orig/dev/console | awk '{print "dev/console:", $1, $5, $6}'
+echo "== devpts / PATH in init"; grep -rn 'devpts' new/etc/fstab new/etc/init.d/S00init new/etc/inittab 2>/dev/null | head -3; grep -n 'PATH' new/etc/init.d/rcS new/etc/profile 2>/dev/null | head -3
+install -m 0755 -o 0 -g 0 $U/camcam-out/busybox-armv7-static new/usr/bin/bbx
+ln -s ../usr/bin/bbx new/bin/telnetd
+python3 - new/etc/init.d/S60service <<'PY'
+import sys
+p = sys.argv[1]; s = open(p).read()
+anchor = "\trunlevel -s $rl\n"
+assert s.count(anchor) == 1, "anchor not found"
+hook = anchor + (
+"\t# camcam: LAN telnet + local post-init hooks (added to stock 4.3.9_0445)\n"
+"\t/bin/telnetd\n"
+"\tfor CUSTOM_POST_INIT in /mnt/data/scripts/post_init.sh /mnt/sdcard/scripts/post_init.sh; do\n"
+"\t\t[ -x \"$CUSTOM_POST_INIT\" ] && \"$CUSTOM_POST_INIT\" &\n"
+"\tdone\n")
+open(p, "w").write(s.replace(anchor, hook))
+PY
+echo "== diff orig -> new"; diff -rq --no-dereference orig new || true; diff -u orig/etc/init.d/S60service new/etc/init.d/S60service || true
+mkdir -p $OUTW
+IMG=$OUTW/rootfs-0445-telnet.bin
+rm -f $IMG
+mksquashfs new $IMG -comp xz -b 131072 -noappend -quiet >/dev/null
+SZ=$(stat -c %s $IMG); printf 'image %d bytes (0x%x), partition 0x%x, free %d\n' $SZ $SZ $PART_SIZE $((PART_SIZE-SZ))
+[ $SZ -le $PART_SIZE ] || { echo "TOO BIG"; exit 1; }
+echo "== verify: re-extract and diff against new"; rm -rf chk; unsquashfs -q -n -d chk $IMG >/dev/null 2>&1 || true; diff -rq --no-dereference new chk && echo "roundtrip identical"
+echo "== stock partition tail after squashfs is 0xFF?"; python3 - $SRC <<'PY'
+import sys; d=open(sys.argv[1],'rb').read(); used=5751862; pad=(used+4095)//4096*4096
+print("bytes after 4K-rounded image all 0xFF:", set(d[pad:])=={0xff}, "| first non-FF from end of data:", pad)
+PY
+sha256sum $IMG | sed "s#$OUTW/##" | tee $IMG.sha256
+python3 -c "import zlib,sys;d=open('$IMG','rb').read();print('crc32 (U-Boot):', format(zlib.crc32(d)&0xffffffff,'08x'), 'size hex:', hex(len(d)))"

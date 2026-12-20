@@ -1,1 +1,64 @@
-IyEvYmluL3NoCiMgY2FtY2FtIGJvb3QgaG9vayAodmlhIFM2MHNlcnZpY2UpOiBkZS1jbG91ZCArIFJUU1AgKyBkZS1icmFuZChNSSkgKyByZWxvZ2lvLgojIC9tbnQvZGF0YSAoamZmczIpIHBlcnNpc3RlLiBSb2RhIHRvZG8gYm9vdC4Kc2xlZXAgMTUKCiMgLS0tIGRlLWNsb3VkOiBtYW50ZW0gc2Vydmljb3MgZGUgbnV2ZW0gZGVzYXRpdmFkb3MsIHN0cmVhbSBhdGl2byAtLS0KZm9yIHMgaW4gbWlpb19jbGllbnQgbWlpb19jbGllbnRfaGVscGVyIG1paW9fY2xvdWQgbWlpb19hZ2VudCBtaWlvX2RldmljZWtpdCBtaWlvX25hcyBtaWlvX21pc3MgbWlpb19vdGEgbWlpb19xcmNvZGU7IGRvCiAgY2htb2QgLXQgL2V0Yy9wZXJwLyRzIDI+L2Rldi9udWxsCmRvbmUKIyBjYW1hcGkgKEFQSSBIVFRQIGRhIGNhbWVyYSwgcG9ydGEgODA4MCwgMjAyNi0xMi0wOCk6IHNlcnZpY28gcGVycCwgYXRpdmFkbyBhcXVpIGp1bnRvIGNvbSBvIFJUU1AKIyBwb3JxdWUgbyBTNTBwZXJwIHRpcmEgbyBzdGlja3kgYml0IGRlIHRvZG9zIG9zIHNlcnZpY29zIG5vIGJvb3QuCmNobW9kICt0IC9ldGMvcGVycC9mcmFtZWdyYWJiZXIgL2V0Yy9wZXJwL3J0c3Atc2VydmVyIC9ldGMvcGVycC9jYW1hcGkgMj4vZGV2L251bGwKa2lsbGFsbCAtSFVQIHBlcnBkIDI+L2Rldi9udWxsCgojIC0tLSBkZS1icmFuZDogYXBvbnRhIG8gbG9nbyBkbyBPU0QgcHJvIGJsYW5rIChyZW1vdmUgIk1JIikgLS0tCkZPTlQ9L21udC9kYXRhL2RhdGEvZm9udAppZiBbIC1mICIkRk9OVC9jb2RlaW5sb29wX2xvZ280OC4xNTU1IiBdOyB0aGVuCiAgbG4gLXNmIGNvZGVpbmxvb3BfbG9nbzQ4LjE1NTUgIiRGT05UL2xvZ280OC4xNTU1IgogIGxuIC1zZiBjb2RlaW5sb29wX2xvZ28xNi4xNTU1ICIkRk9OVC9sb2dvMTYuMTU1NSIKZmkKCiMgLS0tIHJlZGU6IGJ1ZmZlciBUQ1AgbWFpb3IgcHJvIHJ0c3BzZXJ2ZXIgKDIwMjYtMTItMDgpIC0tLQojIE8gbGl2ZTU1NSBkbyBydHNwc2VydmVyIGZpeGEgU09fU05EQlVGIGVtIDUwIEtCIGUgREVTQ0FSVEEgbyBwYWNvdGUgUlRQIHF1YW5kbyBvCiMgYnVmZmVyIGVuY2hlIChSVFBJbnRlcmZhY2U6OnNlbmREYXRhT3ZlclRDUCkgLT4gcXVhZHJvIHBlcmRpZG8gLT4gaW1hZ2VtIHRyYXZhIGF0ZQojIG8gcHJveGltbyBJLWZyYW1lLiBDb20gbyBwYWRyYW8gZG8ga2VybmVsIGVtIDI1NiBLQiBvIGxpdmU1NTUgbmFvIHJlZHV6IG8gYnVmZmVyCiMgKHNvICJhdW1lbnRhIikgZSBvIGF1dG90dW5pbmcgc2VndWUgYXRlIDUxMiBLQi4gUHJlY2lzYSB2aXIgQU5URVMgZG8ga2lsbGFsbCBhYmFpeG8uCmVjaG8gIjQwOTYgMjYyMTQ0IDUyNDI4OCIgPiAvcHJvYy9zeXMvbmV0L2lwdjQvdGNwX3dtZW0KZWNobyA1MjQyODggPiAvcHJvYy9zeXMvbmV0L2NvcmUvd21lbV9tYXgKCiMgcmVjYXJyZWdhIG8gZW5jb2RlcjogcGVnYSBvIGxvZ28gYmxhbmsgKG8gcmVsb2dpbyBjb3JyaWdlIHNvemluaG8gcXVhbmRvIGEgaG9yYSBjaGVnYXIpCmtpbGxhbGwgZmV0Y2hfYXYgZnJhbWVncmFiYmVyIHJ0c3BzZXJ2ZXIgMj4vZGV2L251bGwKCiMgLS0tIFBUWjogbW90b3JkICgyMDI2LTEyLTA4KSAtLS0KIyBPIG1vdG9yZCBJR05PUkEgbyBhcmd1bWVudG8gZGEgbGluaGEgZGUgY29tYW5kbzogYWJyZSAoZm9wZW4gInciKSBlIG9ic2VydmEgbyBhcnF1aXZvCiMgImV2ZW50IiBkYSBQQVNUQSBBVFVBTCBlIGdyYXZhICJwb3NpdGlvbiIvInN0YXR1cyIgYWxpLiBQb3IgaXNzbyByb2RhIGNvbSBjd2QgL3Zhci9ydW4uCiMgQW8gc3ViaXIgZWxlIGNhbGlicmEgKHZhcnJlIHBhbiBlIHRpbHQgYXRlIG8gYmF0ZW50ZSkgZSB2b2x0YSBwcmEgdWx0aW1hIHBvc2ljYW8sIG91CiMgcHJvIGNlbnRybyAoMCAwKSBzZSAvdmFyL3J1bi9wb3NpdGlvbiBuYW8gZXhpc3RlLCBxdWUgZSBvIGNhc28gbm8gYm9vdC4KIyBPIGJpbmFyaW8gbW9yYSBubyBTRDogZXNwZXJhIGVsZSBhcGFyZWNlci4gTmFvIHNvYmUgdW0gc2VndW5kbyBzZSBqYSBlc3RpdmVyIHJvZGFuZG8uCigKICBmb3IgaSBpbiAkKHNlcSAxIDMwKTsgZG8KICAgIFsgLXggL21udC9zZGNhcmQvaGFja3MvbW90b3ItY29udHJvbC9iaW4vbW90b3JkIF0gJiYgYnJlYWsKICAgIHNsZWVwIDIKICBkb25lCiAgcGlkb2YgbW90b3JkID4vZGV2L251bGwgfHwgeyBjZCAvdmFyL3J1biAmJiBleGVjIC9tbnQvc2RjYXJkL2hhY2tzL21vdG9yLWNvbnRyb2wvYmluL21vdG9yZDsgfQopIDwvZGV2L251bGwgPi9kZXYvbnVsbCAyPiYxICYKCiMgLS0tIHJlbG9naW8gKHNlbSBOVFAsIFdBTiBibG9xdWVhZGEpOiBwZWdhIGhvcmEgdmlhIGhlYWRlciBIVFRQIERhdGUgZG8gaG9tZWxhYiAtLS0KIyByb2RhIGVtIGJhY2tncm91bmQ6IGVzcGVyYSBhIHJlZGUgc3ViaXIsIHRlbnRhIGFsZ3VtYXMgZm9udGVzIExBTiwgc2V0YSBlIHNhaS4KKAogIGZvciBpIGluICQoc2VxIDEgNDApOyBkbwogICAgcGluZyAtYzEgLVcyIDxIT01FTEFCX0lQPiA+L2Rldi9udWxsIDI+JjEgJiYgYnJlYWsKICAgIHNsZWVwIDIKICBkb25lCiAgZm9yIFVSTCBpbiBodHRwOi8vPEhPTUVMQUJfSVA+Ojg4ODkvIGh0dHA6Ly88R0FURVdBWT4vOyBkbwogICAgSD0kKGN1cmwgLXNJIC0tY29ubmVjdC10aW1lb3V0IDUgIiRVUkwiIDI+L2Rldi9udWxsIHwgc2VkIC1uICdzL15bRGRdYXRlOiAqLy9wJyB8IHRyIC1kICdccicpCiAgICBbIC1uICIkSCIgXSB8fCBjb250aW51ZQogICAgUz0kKGVjaG8gIiRIIiB8IHNlZCAncy8gR01ULy8nKQogICAgRT0kKGRhdGUgLXUgLUQgIiVhLCAlZCAlYiAlWSAlSDolTTolUyIgLWQgIiRTIiArJXMgMj4vZGV2L251bGwpCiAgICBbIC1uICIkRSIgXSB8fCBjb250aW51ZQogICAgTD0kKChFLTEwODAwKSkgICAgICAgICAgICAgICAgICAgICAgICMgQW1lcmljYS9TYW9fUGF1bG8gPSBVVEMtMyAoc2VtIGhvcmFyaW8gZGUgdmVyYW8pCiAgICBTVEFNUD0kKGRhdGUgLXUgLWQgQCRMICIrJW0lZCVIJU0lWS4lUyIgMj4vZGV2L251bGwpCiAgICBbIC1uICIkU1RBTVAiIF0gJiYgZGF0ZSAiJFNUQU1QIiA+L2Rldi9udWxsIDI+JjEgJiYgYnJlYWsKICBkb25lCikgJgo=
+#!/bin/sh
+# camcam boot hook (via S60service): de-cloud + RTSP + de-brand(MI) + relogio.
+# /mnt/data (jffs2) persiste. Roda todo boot.
+sleep 15
+
+# --- de-cloud: mantem servicos de nuvem desativados, stream ativo ---
+for s in miio_client miio_client_helper miio_cloud miio_agent miio_devicekit miio_nas miio_miss miio_ota miio_qrcode; do
+  chmod -t /etc/perp/$s 2>/dev/null
+done
+# camapi (API HTTP da camera, porta 8080, 2026-12-08): servico perp, ativado aqui junto com o RTSP
+# porque o S50perp tira o sticky bit de todos os servicos no boot.
+chmod +t /etc/perp/framegrabber /etc/perp/rtsp-server /etc/perp/camapi 2>/dev/null
+killall -HUP perpd 2>/dev/null
+
+# --- de-brand: aponta o logo do OSD pro blank (remove "MI") ---
+FONT=/mnt/data/data/font
+if [ -f "$FONT/codeinloop_logo48.1555" ]; then
+  ln -sf codeinloop_logo48.1555 "$FONT/logo48.1555"
+  ln -sf codeinloop_logo16.1555 "$FONT/logo16.1555"
+fi
+
+# --- rede: buffer TCP maior pro rtspserver (2026-12-08) ---
+# O live555 do rtspserver fixa SO_SNDBUF em 50 KB e DESCARTA o pacote RTP quando o
+# buffer enche (RTPInterface::sendDataOverTCP) -> quadro perdido -> imagem trava ate
+# o proximo I-frame. Com o padrao do kernel em 256 KB o live555 nao reduz o buffer
+# (so "aumenta") e o autotuning segue ate 512 KB. Precisa vir ANTES do killall abaixo.
+echo "4096 262144 524288" > /proc/sys/net/ipv4/tcp_wmem
+echo 524288 > /proc/sys/net/core/wmem_max
+
+# recarrega o encoder: pega o logo blank (o relogio corrige sozinho quando a hora chegar)
+killall fetch_av framegrabber rtspserver 2>/dev/null
+
+# --- PTZ: motord (2026-12-08) ---
+# O motord IGNORA o argumento da linha de comando: abre (fopen "w") e observa o arquivo
+# "event" da PASTA ATUAL e grava "position"/"status" ali. Por isso roda com cwd /var/run.
+# Ao subir ele calibra (varre pan e tilt ate o batente) e volta pra ultima posicao, ou
+# pro centro (0 0) se /var/run/position nao existe, que e o caso no boot.
+# O binario mora no SD: espera ele aparecer. Nao sobe um segundo se ja estiver rodando.
+(
+  for i in $(seq 1 30); do
+    [ -x /mnt/sdcard/hacks/motor-control/bin/motord ] && break
+    sleep 2
+  done
+  pidof motord >/dev/null || { cd /var/run && exec /mnt/sdcard/hacks/motor-control/bin/motord; }
+) </dev/null >/dev/null 2>&1 &
+
+# --- relogio (sem NTP, WAN bloqueada): pega hora via header HTTP Date do homelab ---
+# roda em background: espera a rede subir, tenta algumas fontes LAN, seta e sai.
+(
+  for i in $(seq 1 40); do
+    ping -c1 -W2 <HOMELAB_IP> >/dev/null 2>&1 && break
+    sleep 2
+  done
+  for URL in http://<HOMELAB_IP>:8889/ http://<GATEWAY>/; do
+    H=$(curl -sI --connect-timeout 5 "$URL" 2>/dev/null | sed -n 's/^[Dd]ate: *//p' | tr -d '\r')
+    [ -n "$H" ] || continue
+    S=$(echo "$H" | sed 's/ GMT//')
+    E=$(date -u -D "%a, %d %b %Y %H:%M:%S" -d "$S" +%s 2>/dev/null)
+    [ -n "$E" ] || continue
+    L=$((E-10800))                       # America/Sao_Paulo = UTC-3 (sem horario de verao)
+    STAMP=$(date -u -d @$L "+%m%d%H%M%Y.%S" 2>/dev/null)
+    [ -n "$STAMP" ] && date "$STAMP" >/dev/null 2>&1 && break
+  done
+) &
