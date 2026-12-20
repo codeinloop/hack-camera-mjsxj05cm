@@ -1,1 +1,7 @@
-IyEvYmluL2Jhc2gKIyBMaXN0IHRoZSBEQVRBIHRyZWUgKG5hbWVzL3NpemVzIG9ubHkpIGFuZCBzaG93IG9ubHkgc3RvY2sgc2NyaXB0czsgbmV2ZXIgY2F0IGNvbmZpZy9udnJhbS93aWZpIGZpbGVzLgpjZCB+L2NhbWNhbS1kYXRhL2ZzCmZpbmQgLiAtdHlwZSBmIC1wcmludGYgJyUxMHMgJXBcbicgfCBncmVwIC12RSAnLyhzb3VuZHxmb250fGRhdGEvZm9udCkvJyB8IHNvcnQgLWsyIHwgaGVhZCAtMTUwCmVjaG8gIj09IHN5bWxpbmtzIjsgZmluZCAuIC10eXBlIGwgLXByaW50ZiAnJXAgLT4gJWxcbicgfCBoZWFkIC0yMAplY2hvICI9PSBuZXR3b3JrX2dvdmVybm9yLnNoIjsgZj0kKGZpbmQgLiAtbmFtZSBuZXR3b3JrX2dvdmVybm9yLnNoIHwgaGVhZCAtMSk7IGVjaG8gIiRmIjsgWyAtbiAiJGYiIF0gJiYgY2F0ICIkZiIKZWNobyAiPT0gY3JvbnRhYiI7IFsgLWYgZXRjL2Nyb250YWIgXSAmJiBjYXQgZXRjL2Nyb250YWIK
+#!/bin/bash
+# List the DATA tree (names/sizes only) and show only stock scripts; never cat config/nvram/wifi files.
+cd ~/camcam-data/fs
+find . -type f -printf '%10s %p\n' | grep -vE '/(sound|font|data/font)/' | sort -k2 | head -150
+echo "== symlinks"; find . -type l -printf '%p -> %l\n' | head -20
+echo "== network_governor.sh"; f=$(find . -name network_governor.sh | head -1); echo "$f"; [ -n "$f" ] && cat "$f"
+echo "== crontab"; [ -f etc/crontab ] && cat etc/crontab

@@ -1,1 +1,11 @@
-IyEvYmluL2Jhc2gKIyAxKSBqZWZmZXJzb24gaW4gYSB2ZW52LCBleHRyYWN0IERBVEEgKEpGRlMyKSBpbnRvIFdTTCBob21lIChjb250YWlucyBzZWNyZXRzOiBuZXZlciBwcmludCBjb25maWcgZmlsZXMpCiMgMikgZG93bmxvYWQgKyB2ZXJpZnkgYnVzeWJveCBzb3VyY2UgaW4gaXRzIG93biBlbXB0eSBkaXIKc2V0IC11CnB5dGhvbjMgLW0gdmVudiB+L3ZlbnYtamVmZiA+L2Rldi9udWxsICYmIH4vdmVudi1qZWZmL2Jpbi9waXAgaW5zdGFsbCAtcSBqZWZmZXJzb24gPi90bXAvcGlwLmxvZyAyPiYxOyBlY2hvICJwaXAgcmM9JD8iOyB0YWlsIC0yIC90bXAvcGlwLmxvZwpEPX4vY2FtY2FtLWRhdGE7IHJtIC1yZiAiJEQiOyBta2RpciAtcCAiJEQiCn4vdmVudi1qZWZmL2Jpbi9qZWZmZXJzb24gLWQgIiREL2ZzIiAkUkVQTy9iYWNrdXAvcGFydHMvZGF0YS5iaW4gPiIkRC9qZWZmLmxvZyIgMj4mMTsgZWNobyAiamVmZmVyc29uIHJjPSQ/IGZpbGVzPSQoZmluZCAiJEQvZnMiIDI+L2Rldi9udWxsIHwgd2MgLWwpIjsgdGFpbCAtMiAiJEQvamVmZi5sb2ciCkI9fi9iYi1zcmM7IHJtIC1yZiAiJEIiOyBta2RpciAtcCAiJEIiOyBjZCAiJEIiClY9MS4zNi4xCmN1cmwgLWZzU0xPIGh0dHBzOi8vYnVzeWJveC5uZXQvZG93bmxvYWRzL2J1c3lib3gtJFYudGFyLmJ6MiAmJiBjdXJsIC1mc1NMTyBodHRwczovL2J1c3lib3gubmV0L2Rvd25sb2Fkcy9idXN5Ym94LSRWLnRhci5iejIuc2hhMjU2CmVjaG8gImV4cGVjdGVkOiAkKGNhdCBidXN5Ym94LSRWLnRhci5iejIuc2hhMjU2KSI7IHNoYTI1NnN1bSAtYyBidXN5Ym94LSRWLnRhci5iejIuc2hhMjU2Cg==
+#!/bin/bash
+# 1) jefferson in a venv, extract DATA (JFFS2) into WSL home (contains secrets: never print config files)
+# 2) download + verify busybox source in its own empty dir
+set -u
+python3 -m venv ~/venv-jeff >/dev/null && ~/venv-jeff/bin/pip install -q jefferson >/tmp/pip.log 2>&1; echo "pip rc=$?"; tail -2 /tmp/pip.log
+D=~/camcam-data; rm -rf "$D"; mkdir -p "$D"
+~/venv-jeff/bin/jefferson -d "$D/fs" $REPO/backup/parts/data.bin >"$D/jeff.log" 2>&1; echo "jefferson rc=$? files=$(find "$D/fs" 2>/dev/null | wc -l)"; tail -2 "$D/jeff.log"
+B=~/bb-src; rm -rf "$B"; mkdir -p "$B"; cd "$B"
+V=1.36.1
+curl -fsSLO https://busybox.net/downloads/busybox-$V.tar.bz2 && curl -fsSLO https://busybox.net/downloads/busybox-$V.tar.bz2.sha256
+echo "expected: $(cat busybox-$V.tar.bz2.sha256)"; sha256sum -c busybox-$V.tar.bz2.sha256

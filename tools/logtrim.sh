@@ -1,1 +1,13 @@
-IyEvYmluL3NoCiMgY2FtY2FtOiBSQU0tb25seSBsb2cgdHJpbS4gUmVwbGFjZXMgdGhlIGZhY3RvcnkgbG9nMnRmLnNoIGNyb24gam9iLCB3aGljaAojIGNvcGllZCBsb2dzICsgZGlhZ25vc2lzLnR4dCB0byB0aGUgbWljcm9TRCBldmVyeSBtaW51dGUgKFNEIHdlYXIpLgojIC92YXIvbG9nIGxpdmVzIGluIFJBTSAodG1wZnMpOyBrZWVwIC92YXIvbG9nL21lc3NhZ2VzIGJvdW5kZWQgc28gaXQgY2FuJ3QKIyBlYXQgdGhlIGNhbWVyYSdzIH40MCBNQiBvZiBSQU0uIE5vdGhpbmcgaXMgd3JpdHRlbiB0byB0aGUgU0QgY2FyZC4KRj0vdmFyL2xvZy9tZXNzYWdlcwpbIC1mICIkRiIgXSB8fCBleGl0IDAKUz0kKGR1IC1rICIkRiIgfCBjdXQgLWYxKQppZiBbICIkUyIgLWdlIDEwMCBdOyB0aGVuCiAgICBUPS90bXAvLm1zZ3RyaW0uJCQKICAgIHRhaWwgLWMgNTEyMDAgIiRGIiA+ICIkVCIgJiYgY2F0ICIkVCIgPiAiJEYiCiAgICBybSAtZiAiJFQiCmZpCg==
+#!/bin/sh
+# camcam: RAM-only log trim. Replaces the factory log2tf.sh cron job, which
+# copied logs + diagnosis.txt to the microSD every minute (SD wear).
+# /var/log lives in RAM (tmpfs); keep /var/log/messages bounded so it can't
+# eat the camera's ~40 MB of RAM. Nothing is written to the SD card.
+F=/var/log/messages
+[ -f "$F" ] || exit 0
+S=$(du -k "$F" | cut -f1)
+if [ "$S" -ge 100 ]; then
+    T=/tmp/.msgtrim.$$
+    tail -c 51200 "$F" > "$T" && cat "$T" > "$F"
+    rm -f "$T"
+fi

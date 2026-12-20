@@ -1,1 +1,20 @@
-IyEvYmluL2Jhc2gKIyBTdGF0aWMgQVJNdjcgYnVzeWJveCAoZnVsbCBhcHBsZXQgc2V0IGluY2wuIHRlbG5ldGQpIGZyb20gdGhlIHZlcmlmaWVkIGJ1c3lib3gubmV0IHRhcmJhbGwuCnNldCAtZXUKY2Qgfi9iYi1zcmMKcm0gLXJmIGJ1c3lib3gtMS4zNi4xOyB0YXIgeGpmIGJ1c3lib3gtMS4zNi4xLnRhci5iejI7IGNkIGJ1c3lib3gtMS4zNi4xCmV4cG9ydCBBUkNIPWFybSBDUk9TU19DT01QSUxFPWFybS1saW51eC1nbnVlYWJpaGYtCm1ha2UgZGVmY29uZmlnID4vZGV2L251bGwKc2V0X2NmZygpIHsgc2VkIC1pICIvXiMgJDEgaXMgbm90IHNldFwkL2Q7IC9eJDE9L2QiIC5jb25maWc7IGVjaG8gIiQxPSQyIiA+PiAuY29uZmlnOyB9CnNldF9jZmcgQ09ORklHX1NUQVRJQyB5CnNldF9jZmcgQ09ORklHX1VTRV9CQl9QV0RfR1JQIHkgICAgICAjIG5vIGdsaWJjIE5TUyBhdCBydW50aW1lIChjYW1lcmEgaGFzIHVDbGliYykKc2V0X2NmZyBDT05GSUdfVVNFX0JCX1NIQURPVyB5CnNldF9jZmcgQ09ORklHX1RFTE5FVEQgeQpzZXRfY2ZnIENPTkZJR19GRUFUVVJFX1RFTE5FVERfU1RBTkRBTE9ORSB5CnNlZCAtaSAnL15DT05GSUdfVEM9L2Q7IC9eQ09ORklHX0ZFQVRVUkVfVENfSU5HUkVTUz0vZCcgLmNvbmZpZzsgZWNobyAnIyBDT05GSUdfVEMgaXMgbm90IHNldCcgPj4gLmNvbmZpZyAgICMgdGMuYyBicmVha3Mgd2l0aCBuZXcga2VybmVsIGhlYWRlcnMKeWVzICcnIHwgbWFrZSBvbGRjb25maWcgPi9kZXYvbnVsbCAyPiYxCm1ha2UgLWoiJChucHJvYykiID4vdG1wL2JiLWJ1aWxkLmxvZyAyPiYxIHx8IHsgdGFpbCAtMzAgL3RtcC9iYi1idWlsZC5sb2c7IGV4aXQgMTsgfQphcm0tbGludXgtZ251ZWFiaWhmLXN0cmlwIGJ1c3lib3gKZmlsZSBidXN5Ym94OyBscyAtbCBidXN5Ym94IHwgYXdrICd7cHJpbnQgInNpemUiLCAkNX0nCmdyZXAgLUUgJ15DT05GSUdfKFNUQVRJQ3xURUxORVREfFVTRV9CQl9QV0RfR1JQfFVTRV9CQl9TSEFET1cpPScgLmNvbmZpZwpta2RpciAtcCB+L2NhbWNhbS1vdXQ7IGNwIGJ1c3lib3ggfi9jYW1jYW0tb3V0L2J1c3lib3gtYXJtdjctc3RhdGljOyBzaGEyNTZzdW0gfi9jYW1jYW0tb3V0L2J1c3lib3gtYXJtdjctc3RhdGljCg==
+#!/bin/bash
+# Static ARMv7 busybox (full applet set incl. telnetd) from the verified busybox.net tarball.
+set -eu
+cd ~/bb-src
+rm -rf busybox-1.36.1; tar xjf busybox-1.36.1.tar.bz2; cd busybox-1.36.1
+export ARCH=arm CROSS_COMPILE=arm-linux-gnueabihf-
+make defconfig >/dev/null
+set_cfg() { sed -i "/^# $1 is not set\$/d; /^$1=/d" .config; echo "$1=$2" >> .config; }
+set_cfg CONFIG_STATIC y
+set_cfg CONFIG_USE_BB_PWD_GRP y      # no glibc NSS at runtime (camera has uClibc)
+set_cfg CONFIG_USE_BB_SHADOW y
+set_cfg CONFIG_TELNETD y
+set_cfg CONFIG_FEATURE_TELNETD_STANDALONE y
+sed -i '/^CONFIG_TC=/d; /^CONFIG_FEATURE_TC_INGRESS=/d' .config; echo '# CONFIG_TC is not set' >> .config   # tc.c breaks with new kernel headers
+yes '' | make oldconfig >/dev/null 2>&1
+make -j"$(nproc)" >/tmp/bb-build.log 2>&1 || { tail -30 /tmp/bb-build.log; exit 1; }
+arm-linux-gnueabihf-strip busybox
+file busybox; ls -l busybox | awk '{print "size", $5}'
+grep -E '^CONFIG_(STATIC|TELNETD|USE_BB_PWD_GRP|USE_BB_SHADOW)=' .config
+mkdir -p ~/camcam-out; cp busybox ~/camcam-out/busybox-armv7-static; sha256sum ~/camcam-out/busybox-armv7-static

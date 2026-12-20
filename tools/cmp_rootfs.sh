@@ -1,1 +1,17 @@
-IyEvYmluL2Jhc2gKIyBFeHRyYWN0IGJvdGggc3F1YXNoZnMgcm9vdGZzIGltYWdlcyBpbnNpZGUgV1NMIChrZWVwcyBzeW1saW5rcy9tb2RlcykgYW5kIGRpZmYgdGhlbS4Kc2V0IC11Ck1JTkU9JFJFUE8vYmFja3VwL3BhcnRzL3Jvb3Rmcy5iaW4KVFNVTkc9JFJFUE8vcmVmL3RzdW5nbHVuZy0wNWNtL3Jvb3Rmc19uZXcuYmluClc9fi9jYW1jYW0tcm9vdGZzCnJtIC1yZiAiJFciOyBta2RpciAtcCAiJFciCmZvciBjIGluIHVuc3F1YXNoZnMgYmlud2FsayBqZWZmZXJzb24gcHl0aG9uMyBwaXAzOyBkbyBwcmludGYgJyUtMTFzICVzXG4nICIkYyIgIiQoY29tbWFuZCAtdiAiJGMiIHx8IGVjaG8gLSkiOyBkb25lCmVjaG8gIj09IHN1cGVyYmxvY2sgbWluZSI7ICB1bnNxdWFzaGZzIC1zICIkTUlORSIgIHwgZ3JlcCAtRWkgJ2NvbXByZXNzaW9ufGJsb2NrIHNpemV8Y3JlYXRlZHxieXRlc191c2VkfGZpbGVzeXN0ZW0gc2l6ZXxpbm9kZXN8dmVyc2lvbicKZWNobyAiPT0gc3VwZXJibG9jayB0c3VuZyI7IHVuc3F1YXNoZnMgLXMgIiRUU1VORyIgfCBncmVwIC1FaSAnY29tcHJlc3Npb258YmxvY2sgc2l6ZXxjcmVhdGVkfGJ5dGVzX3VzZWR8ZmlsZXN5c3RlbSBzaXplfGlub2Rlc3x2ZXJzaW9uJwp1bnNxdWFzaGZzIC1xIC1uIC1kICIkVy9taW5lIiAgIiRNSU5FIiAgPiIkVy9taW5lLmxvZyIgIDI+JjE7IGVjaG8gIm1pbmUgcmM9JD8gIGZpbGVzPSQoZmluZCAiJFcvbWluZSIgfCB3YyAtbCkiCnVuc3F1YXNoZnMgLXEgLW4gLWQgIiRXL3RzdW5nIiAiJFRTVU5HIiA+IiRXL3RzdW5nLmxvZyIgMj4mMTsgZWNobyAidHN1bmcgcmM9JD8gZmlsZXM9JChmaW5kICIkVy90c3VuZyIgfCB3YyAtbCkiCmdyZXAgLXYgJ14kJyAiJFcvbWluZS5sb2ciIHwgc29ydCB8IHVuaXEgLWMgfCBzb3J0IC1ybiB8IGhlYWQgLTUKZWNobyAiPT0gZGlmZiAtcnEgKG5vLWRlcmVmZXJlbmNlKSIKZGlmZiAtcnEgLS1uby1kZXJlZmVyZW5jZSAiJFcvbWluZSIgIiRXL3RzdW5nIiB8IHNlZCAicyMkVy8jI2ciIHwgaGVhZCAtODAKZWNobyAiPT0gdmVyc2lvbiBmaWxlcyIKZm9yIGQgaW4gbWluZSB0c3VuZzsgZG8gZWNobyAiLS0gJGQiOyBmb3IgZiBpbiBldGMvb3MtcmVsZWFzZSBldGMvdmVyc2lvbiBldGMvKnZlcnNpb24qIHVzci9hcHAvdmVyc2lvbiogZXRjL21paW8vdmVyc2lvbjsgZG8gWyAtZiAiJFcvJGQvJGYiIF0gJiYgeyBlY2hvICIkZjoiOyBoZWFkIC0zICIkVy8kZC8kZiI7IH07IGRvbmU7IGRvbmUK
+#!/bin/bash
+# Extract both squashfs rootfs images inside WSL (keeps symlinks/modes) and diff them.
+set -u
+MINE=$REPO/backup/parts/rootfs.bin
+TSUNG=$REPO/ref/tsunglung-05cm/rootfs_new.bin
+W=~/camcam-rootfs
+rm -rf "$W"; mkdir -p "$W"
+for c in unsquashfs binwalk jefferson python3 pip3; do printf '%-11s %s\n' "$c" "$(command -v "$c" || echo -)"; done
+echo "== superblock mine";  unsquashfs -s "$MINE"  | grep -Ei 'compression|block size|created|bytes_used|filesystem size|inodes|version'
+echo "== superblock tsung"; unsquashfs -s "$TSUNG" | grep -Ei 'compression|block size|created|bytes_used|filesystem size|inodes|version'
+unsquashfs -q -n -d "$W/mine"  "$MINE"  >"$W/mine.log"  2>&1; echo "mine rc=$?  files=$(find "$W/mine" | wc -l)"
+unsquashfs -q -n -d "$W/tsung" "$TSUNG" >"$W/tsung.log" 2>&1; echo "tsung rc=$? files=$(find "$W/tsung" | wc -l)"
+grep -v '^$' "$W/mine.log" | sort | uniq -c | sort -rn | head -5
+echo "== diff -rq (no-dereference)"
+diff -rq --no-dereference "$W/mine" "$W/tsung" | sed "s#$W/##g" | head -80
+echo "== version files"
+for d in mine tsung; do echo "-- $d"; for f in etc/os-release etc/version etc/*version* usr/app/version* etc/miio/version; do [ -f "$W/$d/$f" ] && { echo "$f:"; head -3 "$W/$d/$f"; }; done; done
