@@ -1,0 +1,22 @@
+[package]
+name = "camapi"
+version = "0.1.0"
+edition = "2024"
+description = "API HTTP da camera camcam (Xiaomi MJSXJ05CM): status, PTZ, modo noturno, relogio"
+publish = false
+
+[dependencies]
+tiny_http = "0.12"
+serde_json = "1"
+httpdate = "1"
+
+# ioctl do Wi-Fi (SIOCGIWRATE); so existe no alvo Linux da camera
+[target.'cfg(target_os = "linux")'.dependencies]
+libc = "0.2"
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

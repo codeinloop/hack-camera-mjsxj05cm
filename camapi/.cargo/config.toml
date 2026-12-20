@@ -1,0 +1,7 @@
+# Alvo da camera: ARMv7 hard-float. Binario estatico (musl), linkado pelo rust-lld do proprio Rust
+# (nao precisa de gcc de ARM). `cargo cam` = build de release pra camera; `cargo test` roda no PC.
+[target.armv7-unknown-linux-musleabihf]
+linker = "rust-lld"
+
+[alias]
+cam = "build --release --target armv7-unknown-linux-musleabihf"
