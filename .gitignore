@@ -1,0 +1,22 @@
+# NUNCA versionar: dumps da flash, firmware stock da Xiaomi, segredos do device
+# NEVER commit: flash dumps, Xiaomi stock firmware, device secrets
+*.bin
+flash-full-*
+backup/
+chunks/
+firmware-extract/
+data.bin
+*.nvram
+.config.nvram
+logs/
+*.log
+
+# build artifacts
+camapi/target/
+__pycache__/
+*.pyc
+
+# EXCEÇÕES: binários que PODEM ir (não são firmware Xiaomi nem segredo)
+!overlay/*.png
+!hardware/**/*.stl
+!hardware/**/*.3mf
